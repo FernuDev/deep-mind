@@ -1,0 +1,78 @@
+{
+  "name": "deep-mind",
+  "version": "0.1.1",
+  "description": "Memoria persistente y ultra-comprimida para agentes de IA. Vault Obsidian con compresión wenyan (chino clásico). Cero dependencias externas.",
+  "author": {
+    "name": "fernudev",
+    "url": "https://github.com/fernudev"
+  },
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "persistent",
+    "obsidian",
+    "wenyan",
+    "compression",
+    "second-brain",
+    "claude-code"
+  ],
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --experimental-strip-types \"${CLAUDE_PLUGIN_ROOT}/hooks/session-start.ts\"",
+            "timeout": 30,
+            "statusMessage": "deep-mind: cargando contexto..."
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --experimental-strip-types \"${CLAUDE_PLUGIN_ROOT}/hooks/user-prompt.ts\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --experimental-strip-types \"${CLAUDE_PLUGIN_ROOT}/hooks/post-write.ts\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --experimental-strip-types \"${CLAUDE_PLUGIN_ROOT}/hooks/pre-compact.ts\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node --experimental-strip-types \"${CLAUDE_PLUGIN_ROOT}/hooks/stop.ts\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

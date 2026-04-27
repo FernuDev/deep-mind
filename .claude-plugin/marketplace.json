@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "deep-mind",
+  "description": "Segundo cerebro persistente para agentes de IA. Compresión wenyan, vault Obsidian, multi-agente.",
+  "owner": {
+    "name": "fernudev",
+    "url": "https://github.com/fernudev"
+  },
+  "plugins": [
+    {
+      "name": "deep-mind",
+      "description": "Memoria persistente ultra-comprimida con compresión wenyan (chino clásico). Auto-contenido, sin dependencias externas.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
